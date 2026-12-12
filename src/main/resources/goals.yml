@@ -1,0 +1,162 @@
+# ServerGoals goals: every goal the server can run. Add, remove or change them, then run
+# /servergoals admin reload. Running goals keep their progress.
+#
+#  objective.type        what counts                       objective.targets (empty = anything)
+#  break_blocks          breaking blocks                   blocks: STONE, "#logs"
+#  place_blocks          placing blocks                    blocks
+#  harvest_crops         breaking fully grown crops        crop blocks: WHEAT, CARROTS
+#  kill_mobs             killing mobs                      mobs: ZOMBIE, HOSTILE, ANIMAL, "#skeletons"
+#  breed_animals         breeding animals                  mobs: COW, SHEEP
+#  fish                  catching things with a rod        items: COD, SALMON
+#  craft_items           crafting                          items
+#  smelt_items           taking items out of a furnace     items
+#  enchant_items         enchanting at a table             items
+#  trade                 trading with villagers            items you receive: EMERALD
+#  earn_xp               experience points picked up       (none)
+#  playtime_minutes      minutes played (AFK not counted)  (none)
+#  travel_blocks         blocks travelled                  WALK_ONE_CM, SPRINT_ONE_CM, SWIM_ONE_CM,
+#                                                          AVIATE_ONE_CM (elytra), BOAT_ONE_CM
+#                                                          (empty = walking, sprinting, crouching, swimming)
+#  custom                only commands and other plugins:  /servergoals admin add <goal|*> <player> <amount>
+#                        for votes, store purchases or events
+#
+#  "#name" is a Minecraft tag, like #logs, #base_stone_overworld, #flowers or #skeletons.
+#
+#  Reward actions (in milestones, rewards and top-rewards):
+#    [console] give {player} diamond 3      runs as the console (no prefix does the same)
+#    [player] spawn                         runs as the player
+#    [message] <green>Thanks!               a chat message to the player (MiniMessage)
+#    [broadcast] <gold>{player} helped!     a chat message to everyone
+#    [title] <gold>Nice!|<gray>subtitle     a title, subtitle after the |
+#    [actionbar] <aqua>+1 key               above the hotbar
+#    [sound] entity.player.levelup 1 1.2    sound, volume, pitch
+#  Placeholders: {player} {goal} {contribution} {rank} {total} {target}
+#  (numbers are plain in commands, like 8700, and get commas in text players read, like 8,700)
+#  Players who are offline get their rewards the next time they join.
+
+goals:
+
+  stone_age:
+    name: "<#12a8ec>Stone Age"
+    description:
+      - "<#8ea7bd>The server needs stone. A lot of it."
+      - "<#8ea7bd>Every block of stone you mine counts."
+    icon: STONE_PICKAXE
+    objective:
+      type: break_blocks
+      targets: ["#base_stone_overworld", COBBLESTONE, COBBLED_DEEPSLATE]
+    target: 25000
+    duration: 3d
+    worlds: []               # empty = every world
+    bossbar:
+      color: BLUE            # PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+      style: NOTCHED_10      # PROGRESS, NOTCHED_6, NOTCHED_10, NOTCHED_12, NOTCHED_20
+    milestones:
+      25:
+        rewards:
+          - "[console] give {player} cooked_beef 16"
+      50:
+        rewards:
+          - "[console] give {player} iron_ingot 8"
+      75:
+        rewards:
+          - "[console] give {player} gold_ingot 8"
+    rewards:                 # when the goal is completed
+      min-contribution: 100  # how much someone must have done to get these
+      actions:
+        - "[console] give {player} diamond 3"
+        - "[message] <#7ee08a>Stone Age complete! You mined <white>{contribution}</white> blocks (#{rank})."
+    top-rewards:
+      1: ["[console] give {player} netherite_ingot 1", "[broadcast] <#12a8ec>{player}</#12a8ec> <#8ea7bd>mined the most stone!"]
+      2: ["[console] give {player} diamond_block 2"]
+      3: ["[console] give {player} diamond_block 1"]
+
+  lumberjack_weekend:
+    name: "<#7ee08a>Lumberjack Weekend"
+    description:
+      - "<#8ea7bd>Chop down trees. Any log counts."
+    icon: IRON_AXE
+    objective:
+      type: break_blocks
+      targets: ["#logs"]
+    target: 8000
+    duration: 2d
+    bossbar: { color: GREEN, style: NOTCHED_10 }
+    milestones:
+      50:
+        rewards: ["[console] give {player} apple 16"]
+    rewards:
+      min-contribution: 50
+      actions: ["[console] give {player} golden_apple 2"]
+    top-rewards:
+      1: ["[console] give {player} enchanted_golden_apple 1"]
+
+  monster_hunt:
+    name: "<#ff7a7a>Monster Hunt"
+    description:
+      - "<#8ea7bd>Clear the night. Any hostile mob counts."
+      - "<#8ea7bd>Mobs from spawners don't."
+    icon: IRON_SWORD
+    objective:
+      type: kill_mobs
+      targets: [HOSTILE]
+    target: 3000
+    duration: 1d
+    bossbar: { color: RED, style: NOTCHED_10 }
+    milestones:
+      50:
+        rewards: ["[console] give {player} arrow 32"]
+    rewards:
+      min-contribution: 25
+      actions: ["[console] give {player} experience_bottle 16"]
+    top-rewards:
+      1: ["[console] give {player} totem_of_undying 1"]
+
+  harvest_festival:
+    name: "<#ffd166>Harvest Festival"
+    description:
+      - "<#8ea7bd>Harvest fully grown crops: wheat, carrots,"
+      - "<#8ea7bd>potatoes, beetroots, nether wart and more."
+    icon: WHEAT
+    objective:
+      type: harvest_crops
+      targets: []
+    target: 10000
+    duration: 2d
+    bossbar: { color: YELLOW, style: NOTCHED_10 }
+    rewards:
+      min-contribution: 50
+      actions: ["[console] give {player} golden_carrot 16"]
+    top-rewards:
+      1: ["[console] give {player} diamond_hoe 1"]
+
+  gone_fishing:
+    name: "<#5fd4ff>Gone Fishing"
+    description:
+      - "<#8ea7bd>Every catch counts, even the junk."
+    icon: FISHING_ROD
+    objective:
+      type: fish
+      targets: []
+    target: 1500
+    duration: 1d
+    bossbar: { color: BLUE, style: PROGRESS }
+    rewards:
+      min-contribution: 10
+      actions: ["[console] give {player} cooked_salmon 16"]
+    top-rewards:
+      1: ["[console] give {player} trident 1"]
+
+  vote_party:
+    name: "<#b48cff>Vote Party"
+    description:
+      - "<#8ea7bd>Vote for the server. Every vote counts."
+    icon: AMETHYST_SHARD
+    objective:
+      type: custom           # your vote plugin runs: servergoals admin add vote_party {player} 1
+    target: 200
+    duration: 7d
+    bossbar: { color: PURPLE, style: NOTCHED_20 }
+    rewards:
+      min-contribution: 1
+      actions: ["[console] give {player} diamond 2"]

@@ -1,0 +1,51 @@
+# ServerGoals config. Apply changes with /servergoals admin reload.
+# The goals are in goals.yml and the texts in messages.yml.
+# Times look like 30s, 15m, 2h, 3d or 1d12h.
+
+rotation:
+  # Start goals automatically, one after another. With false, start them with
+  # /servergoals admin start <goal>.
+  enabled: true
+  # sequential: in the order below (or goals.yml order). random: any goal, never the same twice in a row.
+  order: sequential
+  # How many goals run at the same time.
+  at-once: 1
+  # Wait between one goal ending and the next one starting.
+  pause: 30m
+  # Goal ids to rotate through. Empty: every goal in goals.yml.
+  goals: []
+
+display:
+  # A bossbar per running goal. Players can hide it with /servergoals bar.
+  bossbar: true
+  # How often the bossbar text updates, in ticks (20 ticks = 1 second).
+  bossbar-refresh-ticks: 20
+  # "+12 mined · you: 340" above the hotbar while you contribute.
+  contribution-actionbar: true
+  # A title for everyone when a goal starts, reaches a milestone or is completed.
+  titles: true
+  sounds:
+    start: "block.note_block.chime"
+    milestone: "entity.player.levelup"
+    complete: "ui.toast.challenge_complete"
+    failed: "block.beacon.deactivate"
+
+anti-abuse:
+  # Blocks placed by players don't count when broken (place-and-break farming).
+  # Tracked per chunk, and follows blocks moved by pistons or falling.
+  ignore-placed-blocks: true
+  # Mobs from spawners don't count for kill_mobs goals.
+  ignore-spawner-mobs: true
+  # Players in creative or spectator mode don't contribute.
+  ignore-creative: true
+  # Playtime goals only count players who moved or chatted in the last X minutes.
+  afk-minutes: 5
+
+storage:
+  # Progress is saved to data.yml this often, and when the server stops.
+  autosave: 5m
+  # How many finished goals the menu shows under "Recent goals".
+  history-size: 7
+  # Rewards earned by players who are offline wait this many days for them to come back.
+  # 0 keeps them forever.
+  offline-rewards-days: 60

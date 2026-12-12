@@ -1,0 +1,119 @@
+# ServerGoals messages. Format: MiniMessage (https://docs.advntr.dev/minimessage/format.html)
+# <prefix> inserts the prefix. Goal messages can use:
+#   <goal> (the name), <progress> (done so far), <target>, <percent>, <time_left>, <bar> (a text progress bar)
+# and where it makes sense: <player> <amount> <contribution> <rank> <verb> ("mined", "killed" and so on)
+
+prefix: "<#12a8ec><bold>Goals</bold></#12a8ec> <#3d5a73>›</#3d5a73> "
+
+# What a contribution is called for each objective type, used in <verb>.
+verbs:
+  break_blocks: "mined"
+  place_blocks: "placed"
+  harvest_crops: "harvested"
+  kill_mobs: "killed"
+  breed_animals: "bred"
+  fish: "caught"
+  craft_items: "crafted"
+  smelt_items: "smelted"
+  enchant_items: "enchanted"
+  trade: "traded"
+  earn_xp: "XP earned"
+  playtime_minutes: "minutes played"
+  travel_blocks: "blocks travelled"
+  custom: "points"
+
+# The text progress bar (<bar>): length and the two characters.
+bar:
+  length: 30
+  filled: "<#12a8ec>|"
+  empty: "<#24384a>|"
+
+broadcast:
+  started:
+    - ""
+    - "<prefix><white>New goal: <goal>"
+    - "<#8ea7bd>Reach <white><target></white> together in <white><time_left></white>. <#12a8ec><click:run_command:/servergoals>[Open goals]</click>"
+    - ""
+  milestone: "<prefix><goal> <#8ea7bd>reached</#8ea7bd> <white><percent>%</white><#8ea7bd>! Rewards went to everyone who helped.</#8ea7bd>"
+  completed:
+    - ""
+    - "<prefix><goal> <#7ee08a>complete!</#7ee08a>"
+    - "<#8ea7bd>Top helpers: <white><top></white>"
+    - ""
+  failed: "<prefix><goal> <#ff7a7a>ran out of time</#ff7a7a> <#8ea7bd>at <white><percent>%</white>.</#8ea7bd>"
+
+titles:
+  started: ["<#12a8ec>New goal", "<goal>"]
+  milestone: ["<goal>", "<white><percent>% reached"]
+  completed: ["<#7ee08a>Goal complete!", "<goal>"]
+
+bossbar: "<goal> <#8ea7bd>·</#8ea7bd> <white><progress></white><#8ea7bd>/<target></#8ea7bd> <#12a8ec><percent>%</#12a8ec> <#8ea7bd>· <time_left> left"
+actionbar: "<#12a8ec>+<amount> <verb></#12a8ec> <#8ea7bd>· <goal> · you: <white><contribution></white>"
+
+menus:
+  main-title: "<#0b3f6b>Server goals"
+  top-title: "<#0b3f6b>Top helpers"
+  header-name: "<#12a8ec>Server goals"
+  header-lore:
+    - "<#8ea7bd>Goals the whole server works on together."
+    - "<#8ea7bd>Everyone who helps gets the rewards."
+  goal-lore:
+    - "<#8ea7bd><progress>/<target> <verb> · <white><percent>%"
+    - "<bar>"
+    - ""
+    - "<#8ea7bd>Time left: <white><time_left>"
+    - "<#8ea7bd>Your part: <white><contribution></white> <rank>"
+  rank: "<#12a8ec>(#<rank>)"
+  no-rank: "<#8ea7bd>(not yet)"
+  milestones-header: "<#8ea7bd>Milestones:"
+  milestone-reached: " <#7ee08a>✔ <percent>%"
+  milestone-open: " <#3d5a73>✘ <#8ea7bd><percent>%"
+  click-for-top: "<#12a8ec>Click to see the top helpers"
+  none-name: "<#8ea7bd>No goal right now"
+  none-lore: ["<#8ea7bd>The next one starts in <white><time_left></white>."]
+  none-lore-manual: ["<#8ea7bd>Staff will start the next one soon."]
+  history-header-name: "<#12a8ec>Recent goals"
+  history-completed: "<#7ee08a>Completed"
+  history-failed: "<#ff7a7a>Ran out of time"
+  history-lore:
+    - "<result> <#8ea7bd>· <progress>/<target>"
+    - "<#8ea7bd>Top: <white><top>"
+  top-entry-name: "<#12a8ec>#<rank> <white><player>"
+  top-entry-lore: ["<#8ea7bd><contribution> <verb>"]
+  you-name: "<#12a8ec>You"
+  you-lore: ["<#8ea7bd><contribution> <verb> <rank>"]
+  back: "<#12a8ec>← Back"
+
+command:
+  help:
+    - "<prefix><white>ServerGoals <#8ea7bd>v<version>"
+    - "<#8ea7bd><white>/goals</white> · open the goals menu"
+    - "<#8ea7bd><white>/goals top [goal]</white> · top helpers"
+    - "<#8ea7bd><white>/goals bar</white> · hide or show the bossbar"
+  admin-help:
+    - "<#8ea7bd><white>/servergoals admin start|stop|complete <goal></white>"
+    - "<#8ea7bd><white>/servergoals admin add <goal|*> <player> <amount></white>"
+    - "<#8ea7bd><white>/servergoals admin skip</white> · start the next goal now"
+    - "<#8ea7bd><white>/servergoals admin reload</white>"
+  list-header: "<prefix><white>Running goals:"
+  list-entry: " <#3d5a73>·</#3d5a73> <goal> <#8ea7bd><progress>/<target> · <percent>% · <time_left> left"
+  list-none: "<prefix><#8ea7bd>No goal is running."
+  top-header: "<prefix><goal> <#8ea7bd>top helpers:"
+  top-entry: " <#12a8ec>#<rank></#12a8ec> <white><player></white> <#8ea7bd><contribution> <verb>"
+  top-empty: "<prefix><#8ea7bd>No one has helped yet. Be the first!"
+  bar-hidden: "<prefix><#8ea7bd>Bossbar hidden. <white>/goals bar</white> shows it again."
+  bar-shown: "<prefix><#8ea7bd>Bossbar shown."
+  started: "<prefix><#7ee08a>Started <goal>."
+  stopped: "<prefix><#8ea7bd>Stopped <goal>. No rewards were given."
+  completed: "<prefix><#7ee08a>Completed <goal>."
+  skipped: "<prefix><#8ea7bd>Starting the next goal."
+  added: "<prefix><#7ee08a>Added <white><amount></white> to <goal> for <white><player></white>."
+  reloaded: "<prefix><#7ee08a>Reloaded. Goals loaded: <white><count></white>."
+
+errors:
+  unknown-goal: "<prefix><#ff7a7a>There's no goal called <white><id></white>."
+  not-running: "<prefix><#ff7a7a><goal> isn't running."
+  already-running: "<prefix><#ff7a7a><goal> is already running."
+  no-running-goal: "<prefix><#ff7a7a>No matching goal is running."
+  unknown-player: "<prefix><#ff7a7a>No player called <white><player></white> has played here."
+  players-only: "<prefix><#ff7a7a>Only players can do that."

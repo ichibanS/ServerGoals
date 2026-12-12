@@ -1,0 +1,19 @@
+name: ServerGoals
+version: '${version}'
+main: me.ichiban.servergoals.ServerGoals
+api-version: '1.21'
+author: Ichiban
+description: '${description}'
+softdepend: [PlaceholderAPI]
+
+# the /servergoals command isnt in here, its registered in the code with papers command api
+permissions:
+  servergoals.use:
+    description: Open the goals menu, see the leaderboard and hide or show the bossbar.
+    default: true
+  servergoals.contribute:
+    description: Your actions count towards goals.
+    default: true
+  servergoals.admin:
+    description: Start, stop and complete goals, add progress and reload.
+    default: op
